@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visor de recarga eléctrica de Madrid — Prototipo Fase 4 (Spec-Driven)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header>
+  <h1>Visor geográfico de recarga eléctrica — Madrid</h1>
+  <p class="subtitulo">Prototipo funcional de la Fase 4 (metodología Spec-Driven). Apoyo a la decisión sobre la ubicación de nuevas estaciones de recarga de vehículos eléctricos en los 21 distritos del municipio.</p>
+</header>
+
+<main>
+  <aside id="panel">
+    <section>
+      <h2>Capas</h2>
+      <label><input type="checkbox" id="capa-secciones" checked> Secciones censales (distancia por red)</label>
+      <label><input type="checkbox" id="capa-cargadores" checked> Estaciones de recarga existentes</label>
+      <label><input type="checkbox" id="capa-vias"> Red viaria</label>
+      <label><input type="checkbox" id="capa-aparcamientos"> Aparcamientos</label>
+      <label><input type="checkbox" id="capa-equipamientos"> Equipamientos</label>
+      <label><input type="checkbox" id="capa-distritos" checked> Límites de los 21 distritos</label>
+    </section>
+
+    <section>
+      <h2>Cobertura</h2>
+      <label for="umbral">Umbral de distancia por red viaria: <strong><span id="umbral-valor">500</span> m</strong></label>
+      <input type="range" id="umbral" min="200" max="1000" step="50" value="500">
+      <div id="estadisticas" class="stats">Cargando datos…</div>
+      <div class="leyenda">
+        <span><i class="sw verde"></i> Dentro del umbral</span>
+        <span><i class="sw amarillo"></i> 500–1 000 m*</span>
+        <span><i class="sw naranja"></i> 1 000–1 500 m*</span>
+        <span><i class="sw rojo"></i> &gt; 1 500 m*</span>
+      </div>
+      <p class="nota">* Distancia por red viaria desde el centroide de la sección al cargador más próximo. Los intervalos de la leyenda son fijos; el color verde depende del umbral elegido.</p>
+      <h3>Cobertura por distrito</h3>
+      <div id="tabla-distritos" class="tabla-distritos">—</div>
+    </section>
+
+    <section>
+      <h2>Emplazamientos candidatos</h2>
+      <div class="botones">
+        <button id="btn-auto">Proponer candidatos automáticos</button>
+        <button id="btn-clic" aria-pressed="false">Añadir candidato con clic en el mapa</button>
+        <button id="btn-limpiar">Limpiar candidatos</button>
+      </div>
+      <h3>Pesos de los criterios</h3>
+      <label>C1 Población ganada <input type="range" id="peso-c1" min="0" max="100" value="40"> <span id="peso-c1-v">40</span></label>
+      <label>C2 Déficit de acceso <input type="range" id="peso-c2" min="0" max="100" value="25"> <span id="peso-c2-v">25</span></label>
+      <label>C3 Sinergia urbana <input type="range" id="peso-c3" min="0" max="100" value="20"> <span id="peso-c3-v">20</span></label>
+      <label>C4 Conectividad viaria <input type="range" id="peso-c4" min="0" max="100" value="15"> <span id="peso-c4-v">15</span></label>
+      <p class="nota">Seleccione entre 2 y 3 candidatos para compararlos. La puntuación (0–100) y la clase (A/B/C) se recalculan al cambiar umbral o pesos.</p>
+    </section>
+
+    <section>
+      <h2>Informe reproducible</h2>
+      <div class="botones">
+        <button id="btn-informe-html">Generar informe (HTML imprimible)</button>
+        <button id="btn-informe-json">Descargar datos del informe (JSON)</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Procedencia de los datos</h2>
+      <div id="procedencia" class="procedencia">—</div>
+    </section>
+  </aside>
+
+  <div id="mapa-wrap">
+    <div id="mapa"></div>
+    <section id="resultados">
+      <h2>Candidatos evaluados</h2>
+      <div id="tabla-candidatos"><p class="nota">Todavía no hay candidatos. Use «Proponer candidatos automáticos» o añada uno con clic en el mapa.</p></div>
+      <h2>Comparación de emplazamientos</h2>
+      <div id="tabla-comparacion"><p class="nota">Seleccione entre 2 y 3 candidatos en la tabla anterior.</p></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>Fuentes: Ayuntamiento de Madrid (Geoportal y datos.madrid.es) y OpenStreetMap (ODbL). Mapa base: © Instituto Geográfico Nacional (CC BY 4.0). Distancias por red viaria peatonal (grafo no dirigido). La población de cada sección se representa por su centroide; véanse las limitaciones en la memoria de la Fase 4.</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/algoritmos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
